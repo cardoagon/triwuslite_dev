@@ -414,6 +414,7 @@ class Paragrafo extends    Componente
 
     //~ $p->crs_obd( $this->crs_obd );
     
+//~ echo "tmp_fondo::" . $p->tmp_fondo . "<br>";
 //~ print_r($p->a_resumo());
 
     return $p;
@@ -512,6 +513,7 @@ class Paragrafo extends    Componente
     $this->pnome                 = $p->atr("nome")->valor;
     $this->pid_style             = $p->atr("id_style")->valor;
     $this->pid_fondo             = $p->atr("id_fondo"             )->valor;
+    $this->src_fondo             = $p->iclogo_src(new FS_cbd());
     $this->pcss                  = $p->atr("css")->valor;
     $this->pcss_fondo            = $p->atr("css_fondo")->valor;
     $this->orderby               = $p->atr("orde")->valor;

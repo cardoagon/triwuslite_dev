@@ -130,7 +130,7 @@ abstract class Editor_style extends Componente {
   }
 
   final protected static function __ffondo(string $nome, int $megas = 1):File {
-    $f = new File($nome, Refs::url_arquivos( Refs::url_tmp ), 1024 * 1024 * $megas);
+    $f = new File($nome, Refs::url_arquivos( Refs::url_tmp . "/" ), 1024 * 1024 * $megas);
 
     //~ $f->clase_css("default", "file_apagado");
 
