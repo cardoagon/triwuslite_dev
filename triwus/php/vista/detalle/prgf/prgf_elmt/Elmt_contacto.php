@@ -129,7 +129,7 @@ class Elmt_contacto extends AElemento {
     $ec->atr("de"         )->valor = $this->de;
     $ec->atr("paso"       )->valor = $this->paso;
     $ec->atr("ticket"     )->valor = ($this->ticket == 1)?"1":"0";
-    $ec->atr("legal"      )->valor = trim( $this->obxeto("legal")->valor() );
+    $ec->atr("legal"      )->valor = trim( strval($this->obxeto("legal")->valor()) );
 
     $ec->asunto($this->a_asunto);
     $ec->campos($this->a_campos);

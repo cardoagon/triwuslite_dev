@@ -273,7 +273,7 @@ final class Opcion_ms_obd extends    Obxeto_bd
     return true;
   }
 
-  public function escribe_exemplar(FS_cbd $cbd = null, string $url_site = null) {
+  public function escribe_exemplar(FS_cbd $cbd = null) {
     try {
       $action = $this->atr("action")->valor;
 
@@ -283,9 +283,11 @@ final class Opcion_ms_obd extends    Obxeto_bd
       $ptw = str_replace("[idsite]"    , $this->atr("id_ms" )->valor, $ptw);
       $ptw = str_replace("[idoms]"     , $this->atr("id_oms")->valor, $ptw);
 
-      if ($url_site == null) $url_site = Efs::url_site($this->atr("id_ms")->valor, $cbd);
+      //~ if ($url_site == null) $url_site = Efs::url_site($this->atr("id_ms")->valor, $cbd);
+      //~ if (file_put_contents("{$url_site}{$action}", $ptw) === false) throw new Exception("( file_put_contents('{$url_site}{$action}', ...) === false )");
 
-      if (file_put_contents("{$url_site}{$action}", $ptw) === false) throw new Exception("( file_put_contents('{$url_site}{$action}', ...) === false )");
+      $url_site = Refs::url_sites;
+      if (file_put_contents("{$url_site}/{$action}", $ptw) === false) throw new Exception("( file_put_contents('{$url_site}/{$action}', ...) === false )");
     }
     catch (Exception $ex) {
       throw $ex;

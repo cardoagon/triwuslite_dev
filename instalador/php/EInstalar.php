@@ -68,7 +68,7 @@ final class EInstalar extends EstadoHTTP {
 
 
   private function inicia_instalar():void {
-    $this->instalar = Config::mysql_b == "";
+    $this->instalar = TrwlConfig::mysql_b == "";
   }
 
   private static function _dmsx():Div {

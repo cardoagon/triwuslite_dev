@@ -14,8 +14,9 @@ class Paragrafo extends    Componente
   public $pid_style  = null;
   public $pid_fondo  = null;
   public $src_fondo  = null;
-  public $pcss      = null;
-  public $bgcolor   = null;
+  public $pcss       = null;
+  public $pcss_fondo = null;
+  public $bgcolor    = null;
 
   //~ public $crs_obd   = null;
 
@@ -40,6 +41,9 @@ class Paragrafo extends    Componente
   public $action = null;
 
   public $elmt3_css = "";
+
+  public  bool   $sup_fondo    = false;
+  public ?string $tmp_fondo    = null;
                                   
   protected $num_cols             = 1;
   protected $orde_elmt            = null;
@@ -384,13 +388,18 @@ class Paragrafo extends    Componente
     if ($p == null) $p = new Paragrafo_obd();
 
     $p->modificado = $this->modificado;
+    $p->tmp_fondo  = $this->tmp_fondo;
+    
+    if ($this->sup_fondo) $this->pid_fondo *= -1;
 
     $p->atr("id_paragrafo"           )->valor = $this->id_prgf;
     $p->atr("nome"                   )->valor = $this->pnome;
     $p->atr("columnas"               )->valor = $this->num_cols;
     $p->atr("columnas_mobil"         )->valor = $this->columnas_mobil;
     $p->atr("id_style"               )->valor = $this->pid_style;
+    $p->atr("id_fondo"               )->valor = $this->pid_fondo;
     $p->atr("css"                    )->valor = $this->pcss;
+    $p->atr("css_fondo"              )->valor = $this->pcss_fondo;
     $p->atr("orde"                   )->valor = $this->orderby;
     $p->atr("i_entradas"             )->valor = $this->i_entradas;
     $p->atr("inovas_imx_proporcion"  )->valor = $this->inovas_imx_proporcion;
@@ -404,6 +413,8 @@ class Paragrafo extends    Componente
     $p->atr("iventas_categoria"      )->valor = $this->iventas_categoria;
 
     //~ $p->crs_obd( $this->crs_obd );
+    
+//~ print_r($p->a_resumo());
 
     return $p;
   }
@@ -500,7 +511,9 @@ class Paragrafo extends    Componente
     $this->columnas_mobil        = $p->atr("columnas_mobil")->valor;
     $this->pnome                 = $p->atr("nome")->valor;
     $this->pid_style             = $p->atr("id_style")->valor;
+    $this->pid_fondo             = $p->atr("id_fondo"             )->valor;
     $this->pcss                  = $p->atr("css")->valor;
+    $this->pcss_fondo            = $p->atr("css_fondo")->valor;
     $this->orderby               = $p->atr("orde")->valor;
     $this->i_entradas            = $p->atr("i_entradas")->valor;
     

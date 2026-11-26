@@ -8,10 +8,6 @@
 triwus/Config.php
 triwus/tmp/*
 # instalador/tmp/*
-sites/
-arquivo/
-arquivos/
-legal/
 
 
 

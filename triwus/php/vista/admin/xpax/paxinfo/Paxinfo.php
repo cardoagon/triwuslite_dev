@@ -670,12 +670,13 @@ abstract class Paxinfo extends    Componente
       if (!$oms->update($cbd)) return false;
       
 
-      $url_site = Efs::url_site($id_site, $cbd);
-      
+      //~ $url_site = Efs::url_site($id_site, $cbd);
+      $url_site = Refs::url_sites . "/";
       if ( is_file("{$url_site}{$this->action_0}") ) unlink("{$url_site}{$this->action_0}");
       
       try {
-        $oms->escribe_exemplar(null, $url_site);
+        //~ $oms->escribe_exemplar(null, $url_site);
+        $oms->escribe_exemplar(null);
       }
       catch (Exception $ex) {
         throw $ex;

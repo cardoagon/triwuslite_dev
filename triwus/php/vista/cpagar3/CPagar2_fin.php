@@ -21,8 +21,8 @@ class CPagar2_fin extends Componente
   public function post_u(FGS_usuario $u = null) {
     if ($u == null)      return;
 
-    $this->obxeto("ch_cxs" )->pon_etq( CPagar2_ml::$cpago2["2"][$this->pai->id_idioma], 2 );
-    $this->obxeto("chlogin")->pon_etq( CPagar2_ml::$cpago2["6"][$this->pai->id_idioma], 2 );
+    $this->obxeto("ch_cxs" )->pon_etq( CPagar2_ml::$cpago2["2"]["es"], 2 );
+    $this->obxeto("chlogin")->pon_etq( CPagar2_ml::$cpago2["6"]["es"], 2 );
 
     $this->obxeto("chlogin")->visible = !$u->validado();
   }

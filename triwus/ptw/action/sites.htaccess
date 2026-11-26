@@ -24,32 +24,32 @@ RewriteRule ^(.+[^/])$ %{REQUEST_URI}/ [R=301,L]
 
 [urls-custom]
 
-RewriteRule ^(.*).php?(.*)$ sites/[site_n]/$1.php?m=$2 [L]
+RewriteRule ^(.*).php?(.*)$ $1.php?m=$2 [L]
 
-RewriteRule ^producto\/([0-9]+)\/$ sites/[site_n]/producto.php?p=$1 [L]
-RewriteRule ^producto\/(.*)\/([0-9]+)\/$ sites/[site_n]/producto.php?p=$2 [L]
-RewriteRule ^almacen\/(.*)\/([0-9]+)\/$ sites/[site_n]/almacen.php?a=$2 [L]
-RewriteRule ^confirmar\/(.+)\/$ sites/[site_n]/confirmar.php?c=$1 [L]
-RewriteRule ^buscador\/(.+)\/$ sites/[site_n]/buscador.php?b=$1 [L]
-RewriteRule ^(.*)\/(.*)\/m=([0-9]+)\/$ sites/[site_n]/$1.php?m=$3 [L]
+RewriteRule ^producto\/([0-9]+)\/$ producto.php?p=$1 [L]
+RewriteRule ^producto\/(.*)\/([0-9]+)\/$ producto.php?p=$2 [L]
+RewriteRule ^almacen\/(.*)\/([0-9]+)\/$ almacen.php?a=$2 [L]
+RewriteRule ^confirmar\/(.+)\/$ confirmar.php?c=$1 [L]
+RewriteRule ^buscador\/(.+)\/$ buscador.php?b=$1 [L]
+RewriteRule ^(.*)\/(.*)\/m=([0-9]+)\/$ $1.php?m=$3 [L]
 
-#  RewriteRule ^(.*)\/catalmac\/(.*)\/$ sites/[site_n]/$1.php?$2 [L]
-#  RewriteRule ^(.*)\/catcateg\/(.*)\/$ sites/[site_n]/$1.php?$2 [L]
-#  RewriteRule ^(.*)\/catmarca\/(.*)\/$ sites/[site_n]/$1.php?$2 [L]
-#  RewriteRule ^(.*)\/catnovas\/(.*)\/$ sites/[site_n]/$1.php?$2 [L]
-#  RewriteRule ^(.*)\/catventa\/(.*)\/$ sites/[site_n]/$1.php?$2 [L]
+#  RewriteRule ^(.*)\/catalmac\/(.*)\/$ $1.php?$2 [L]
+#  RewriteRule ^(.*)\/catcateg\/(.*)\/$ $1.php?$2 [L]
+#  RewriteRule ^(.*)\/catmarca\/(.*)\/$ $1.php?$2 [L]
+#  RewriteRule ^(.*)\/catnovas\/(.*)\/$ $1.php?$2 [L]
+#  RewriteRule ^(.*)\/catventa\/(.*)\/$ $1.php?$2 [L]
 
 #  RewriteRule ^(.*)\/ctlg=((ca|de|en|es|fr|gl|pt)+)(.*)\/$ $1.php?ctlg=$2$3 [L]
 
 RewriteRule ^((ca|de|en|es|fr|gl|pt)+)$ /?l=$1 [L]
 RewriteRule ^((ca|de|en|es|fr|gl|pt)+)\/$ /?l=$1 [L]
-RewriteRule ^([çÇñÑa-zA-Z0-9-]*)\/((ca|de|en|es|fr|gl|pt)+)\/$ sites/[site_n]/$1.php?l=$2 [L]
+RewriteRule ^([çÇñÑa-zA-Z0-9-]*)\/((ca|de|en|es|fr|gl|pt)+)\/$ $1.php?l=$2 [L]
 
-RewriteRule ^([çÇñÑa-zA-Z0-9-]*)\/([0-9]+)\/$ sites/[site_n]/$1.php?k=$2 [L]
+RewriteRule ^([çÇñÑa-zA-Z0-9-]*)\/([0-9]+)\/$ $1.php?k=$2 [L]
 
-RewriteRule ^([çÇñÑa-zA-Z0-9-]*)\/(.+)\/$ sites/[site_n]/$1.php?n=$2 [L]
+RewriteRule ^([çÇñÑa-zA-Z0-9-]*)\/(.+)\/$ $1.php?n=$2 [L]
 
-RewriteRule ^(.*)\/$ sites/[site_n]/$1.php [L]
+RewriteRule ^(.*)\/$ $1.php [L]
 
 
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]

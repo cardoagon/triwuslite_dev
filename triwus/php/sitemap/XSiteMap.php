@@ -326,7 +326,9 @@ final class XSiteMap {
           select a.id_articulo, a.nome, h.momento, h.id_paxina
           from articulo a inner join articulo_publicacions h on (a.id_site = h.id_site and a.id_articulo = h.id_articulo)
           where a.id_site = {$id_site} and (a.id_grupo_cc is null)
-      ) a inner join v_site_paxina b on (a.id_paxina = b.id_paxina and b.estado = 'publicada' and b.grupo = 'pub' and (b.publicar is null or b.publicar <= now()))";
+      ) a inner join v_site_paxina b on (a.id_paxina = b.id_paxina and b.estado = 'publicada' and b.grupo = 'pub' and (b.publicar is null or b.publicar <= now()))
+      order by a.id_articulo desc
+      limit 0, 500";
 
     $r = $cbd->consulta($sql);
 

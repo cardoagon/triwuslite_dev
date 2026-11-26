@@ -19,19 +19,15 @@ class Editor_prgf extends Editor_btnr_oeste {
     
     $this->pon_obxeto(new Param("url"      , $p->url      ));
     $this->pon_obxeto(new Param("url_ancla", $p->__ancla()));
+    
 
     $this->pon_obxeto(Panel_fs::__text("nome", 20, 255));
-    //~ $this->pon_obxeto(new Select("s_columnas_mobil", array("0"=>"No ajustar", "1"=>"Ajustar por filas", "2"=>"Ajustar por columnas")));
+
     $this->pon_obxeto(self::__sColumnas());
     $this->pon_obxeto(new Editor_sprgf($p));
 
     $this->obxeto("nome"            )->post($p->pnome);
     $this->obxeto("sColumnas"       )->post($this->numcols_0);
-    //~ $this->obxeto("s_columnas_mobil")->post($p->columnas_mobil);
-
-    //~ $this->pon_obxeto(new Link("url", $p->url, "_blank", $p->url));
-    //~ $this->obxeto("url")->style("default", "color: #0000ba; font-size: 9px;");
-    //~ $this->obxeto("url")->clase_css("default", "trw-editor--url");
   }
 
   public function operacion(EstadoHTTP $e) {
@@ -41,14 +37,28 @@ class Editor_prgf extends Editor_btnr_oeste {
   }
 
   public function operacion_aceptar(Efs_admin $e) {
-    $this->prgf->modificado     = true;
-    $this->prgf->pnome          = $this->obxeto("nome")->valor();
-    //~ $this->prgf->columnas_mobil = $this->obxeto("s_columnas_mobil")->valor();
-    $this->prgf->pcss           = $this->obxeto("cstyle")->style_obd()->atr("css")->valor;
+    $this->prgf->modificado = true;
+    $this->prgf->pnome      = $this->obxeto("nome")->valor();
+    
+    $this->prgf->sup_fondo  = $this->obxeto("cstyle")->ffondo_borrar();
+    $this->prgf->tmp_fondo  = $this->obxeto("cstyle")->ffondo();
+    
+//~ echo "tmp_fondo: {$this->prgf->tmp_fondo}\n";
+    $this->prgf->src_fondo  = $this->prgf->tmp_fondo; //* permite reflectir os cambios antes de gardar na BD.
+
+    
+    $stl = $this->obxeto("cstyle")->style_obd();
+
+//~ print_r($stl->a_resumo());
+
+    $this->prgf->pcss       = $stl->atr("css"      )->valor;
+    $this->prgf->pcss_fondo = $stl->atr("css_fondo")->valor;
+
 
     $numcols_1 = $this->obxeto("sColumnas")->valor();
 
     $this->prgf->num_cols($numcols_1);
+    
 
 
     if ($this->numcols_0 != $numcols_1) $this->prgf->configurar(); //* se cambia o número de columnas, debemos reconfigurar.
@@ -66,6 +76,7 @@ class Editor_prgf extends Editor_btnr_oeste {
 
     return $b;
   }
+
 
   private static function __sColumnas() {
     $s = new Select("sColumnas", array(1=>"1", 2=>"2", 3=>"3", 4=>"4", 5=>"2 + 1", 6=>"1 + 2"));
@@ -118,8 +129,6 @@ class Editor_prgf_novas extends Editor_prgf {
     $crs_editor = $this->obxeto("crs_editor");
 
     if (($e_aux = $crs_editor->operacion_aceptar($e)) != null) {
-
-
       return null; //* manter compatibilidade con Btnr_detalle_oeste
     }
 
@@ -141,4 +150,3 @@ class Editor_prgf_novas extends Editor_prgf {
     return Editor_btnr_oeste::operacion_cancelar($e);
   }
 }
-

@@ -170,11 +170,14 @@ final class Efspax_xestor extends EstadoHTTP {
 
     if ($editor) {
       //~ $css_editor = ($e->mobil)?"css/edicion.m.css":"css/edicion.css";
+      $css_editor = "css/edicion.css";
+      $e->paxina()->head->pon_css( Refs::url($css_editor) );
 
-      //~ $e->paxina()->head->pon_css($css_editor);
+ 
       $e->paxina()->head->pon_css($config->css("edicion"));
 
       $e->paxina()->head->pon_js(Refs::url("js/carrusel-2.js"));
+      
       //~ $e->paxina()->head->pon_js(Refs::url("js/galeria.js"));
     }
 
