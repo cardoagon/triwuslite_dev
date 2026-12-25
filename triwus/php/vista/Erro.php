@@ -154,6 +154,10 @@ final class Erro {
 
 
 
+  public static function __valida_idioma($l):bool {
+    return isset( self::$upload["1"][$l] );
+  }
+
   public static function __valida_cc($cc) {
     return Valida::cc($cc);
   }

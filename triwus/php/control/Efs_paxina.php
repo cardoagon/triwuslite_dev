@@ -213,21 +213,22 @@ final class Efs_paxina extends    Efs
     $this->operacion_get_kp(); //* !!! mantener orde
   }
 
+
   private function operacion_get_a() {
     //~ echo "<pre>" . print_r($_GET, true) . "</pre>";
 
     if (!isset($_GET["a"]  )) return null;
-    
+
         if (!isset($_GET["pax"])     ) $_GET["pax"] = 1;
     elseif (!is_numeric($_GET["pax"])) $_GET["pax"] = 1;
-   
-    
-    $_f = [];
-    if (isset($_GET["f0"])) $_f["f0"] = $_GET["f0"];
-    if (isset($_GET["f1"])) $_f["f1"] = $_GET["f1"];
-    if (isset($_GET["f2"])) $_f["f2"] = $_GET["f2"];
 
-    $this->evento( new Ev_reservado("almacen", [$_GET["a"], $_GET["pax"], "_f" => $_f]) );
+
+    $_f = [];
+    if (isset($_GET["f0"])) $_f["f0"] = intval($_GET["f0"]);
+    if (isset($_GET["f1"])) $_f["f1"] = intval($_GET["f1"]);
+    if (isset($_GET["f2"])) $_f["f2"] = intval($_GET["f2"]);
+
+    $this->evento( new Ev_reservado("almacen", [intval($_GET["a"]), intval($_GET["pax"]), "_f" => $_f]) );
   }
 
   private function operacion_get_f() {
@@ -238,27 +239,28 @@ final class Efs_paxina extends    Efs
 
   private function operacion_get_ctlg() {
 //~ echo "<pre>" . print_r($_SERVER, 1) . "</pre>";
-	  
-    if (!isset($_GET["ctlg"])) return null;
-   
-  
+
+    if (!isset($_GET["ctlg"])                ) return null;
+    if (!Erro::__valida_idioma($_GET["ctlg"])) return null;
+
+
         if (!isset($_GET["pax"])     ) $_GET["pax"] = 1;
     elseif (!is_numeric($_GET["pax"])) $_GET["pax"] = 1;
-    
-    $_f = [];
-    if (isset($_GET["f0"])) $_f["f0"] = $_GET["f0"];
-    if (isset($_GET["f1"])) $_f["f1"] = $_GET["f1"];
-    if (isset($_GET["f2"])) $_f["f2"] = $_GET["f2"];
-    if (isset($_GET["f3"])) $_f["f3"] = $_GET["f3"];
 
-    $this->evento( new Ev_reservado("catalogo", [$_GET["ctlg"], $_GET["pax"], "_f" => $_f]) );
+    $_f = [];
+    if (isset($_GET["f0"])) $_f["f0"] = intval($_GET["f0"]);
+    if (isset($_GET["f1"])) $_f["f1"] = intval($_GET["f1"]);
+    if (isset($_GET["f2"])) $_f["f2"] = intval($_GET["f2"]);
+    if (isset($_GET["f3"])) $_f["f3"] = intval($_GET["f3"]);
+
+    $this->evento( new Ev_reservado("catalogo", [$_GET["ctlg"], intval($_GET["pax"]), "_f" => $_f]) );
   }
 
   private function operacion_get_tpvRsponse3() {
 //~ echo "<pre>" . print_r($_SERVER, 1) . "</pre>";
-	  
+
     if (!isset($_GET["tpvResponse3"])) return null;
-    
+
     if (!isset($_GET["kok"])         ) return null;
 
 
@@ -270,15 +272,15 @@ final class Efs_paxina extends    Efs
 
     if (!isset($_GET['p'])) return null;
 
-    $this->evento( new Ev_reservado("producto", $_GET['p']) );
+    $this->evento( new Ev_reservado("producto", intval($_GET['p'])) );
   }
 
   private function operacion_get_b() {
     if (!isset($_GET['b'])) return null;
-    
+
     if (!isset($_GET['pax'])) $_GET['pax'] = 1;
 
-    $this->evento( new Ev_reservado("buscador", [$_GET['b'], $_GET['pax']]) );
+    $this->evento( new Ev_reservado("buscador", [$_GET['b'], intval($_GET['pax'])]) );
   }
 
   private function operacion_get_c() {
@@ -300,7 +302,7 @@ final class Efs_paxina extends    Efs
   }
 
   private function operacion_get_k() {
-    
+
     $id_oms    = Efspax_xestor::parse_idoms(getenv("get.id_oms"));
     $id_pax    = isset($_GET['k'])?Efspax_xestor::parse_idpax($_GET['k']):null;
 
@@ -341,22 +343,51 @@ final class Efs_paxina extends    Efs
     //~ echo "<pre>" . print_r($_GET, true) . "</pre>";
 
     if (!isset($_GET["m"])) return null;
-    
+
         if (!isset($_GET["pax"])     ) $_GET["pax"] = 1;
     elseif (!is_numeric($_GET["pax"])) $_GET["pax"] = 1;
-    
+
     $_f = [];
-    if (isset($_GET["f0"])) $_f["f0"] = $_GET["f0"];
-    if (isset($_GET["f1"])) $_f["f1"] = $_GET["f1"];
-    if (isset($_GET["f2"])) $_f["f2"] = $_GET["f2"];
-    
-    $_p = [ $_GET["m"], 
-            $_GET["pax"],
+    if (isset($_GET["f0"])) $_f["f0"] = intval($_GET["f0"]);
+    if (isset($_GET["f1"])) $_f["f1"] = intval($_GET["f1"]);
+    if (isset($_GET["f2"])) $_f["f2"] = intval($_GET["f2"]);
+
+
+    if (($m = $_GET["m"]) != "t") $m = intval($m);
+
+    $_p = [ $m,
+            intval($_GET["pax"]),
             basename($_SERVER["SCRIPT_FILENAME"]),
             "_f" => $_f
           ];
 
     $this->evento( new Ev_reservado("marcas", $_p) );
+  }
+
+  private function operacion_get_cat() {
+    //~ echo "<pre>" . print_r($_SERVER, true) . "</pre>";
+    //~ echo "<pre>" . print_r($_GET, true) . "</pre>";
+
+    if (!isset($_GET["cat"])) return null;
+    
+    
+    if (!is_numeric($_GET["cat"])) $_GET["cat"] = 1;
+
+        if (!isset($_GET["pax"])     ) $_GET["pax"] = 1;
+    elseif (!is_numeric($_GET["pax"])) $_GET["pax"] = 1;
+
+    $_f = [];
+    if (isset($_GET["f0"])) $_f["f0"] = intval($_GET["f0"]);
+    if (isset($_GET["f1"])) $_f["f1"] = intval($_GET["f1"]);
+    if (isset($_GET["f2"])) $_f["f2"] = intval($_GET["f2"]);
+
+    $_p = [ intval($_GET["cat"]),
+            intval($_GET["pax"]),
+            basename($_SERVER["SCRIPT_FILENAME"]),
+            "_f" => $_f
+          ];
+
+    $this->evento( new Ev_reservado("categorias", $_p) );
   }
 
   private function operacion_get_n() {
@@ -380,7 +411,7 @@ final class Efs_paxina extends    Efs
   private function operacion_get_kp() {
     if (!isset($_GET['p'])) return;
 
-    $this->obxeto("detalle")->operacion_kp($this, $_GET['p']);
+    $this->obxeto("detalle")->operacion_kp($this, intval($_GET['p']));
   }
 
   private function recarga(Paxina_obd $p) {

@@ -485,7 +485,7 @@ final class Cxpedidos_pago extends Componente {
 
     $html = LectorPlantilla::plantilla( self::ptw_1 );
 
-    $html = str_replace("[nome]"         , $this->cli_nome, $html);
+    $html = str_replace("[nome]"         , strval($this->cli_nome), $html);
     $html = str_replace("[pedido]"       , $this->ref, $html);
     $html = str_replace("[link_enlace]"  , "<a href='http://{$this->dominio}/pago.php?r={$codigo}' style='color: #00f;'>http://{$this->dominio}/pago.php?r={$codigo}</a>", $html);
     $html = str_replace("[dominio]"      , "{$this->dominio}", $html);

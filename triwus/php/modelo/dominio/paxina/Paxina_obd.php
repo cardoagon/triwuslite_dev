@@ -36,10 +36,12 @@ abstract class Paxina_obd extends    Obxeto_bd
   }
 
   public static function inicia_md5(FS_cbd $cbd, $id_site, $id_oms, $id_idioma, $s = null) {
-    $r = $cbd->consulta("select tipo, id_paxina from v_site_paxina where id_site = {$id_site} and id_oms = {$id_oms} and id_idioma = '{$id_idioma}' and md5 = '{$s}'");
+    $md5 = md5($s);
+    
+    $r = $cbd->consulta("select tipo, id_paxina from v_site_paxina where id_site = {$id_site} and id_oms = {$id_oms} and id_idioma = '{$id_idioma}' and md5(md5) = '{$md5}'");
 
     if (!$_a = $r->next()) {
-      $r = $cbd->consulta("select tipo, id_paxina from v_site_paxina where id_site = {$id_site} and id_oms = {$id_oms} and md5 = '{$s}'");
+      $r = $cbd->consulta("select tipo, id_paxina from v_site_paxina where id_site = {$id_site} and id_oms = {$id_oms} and md5(md5) = '{$md5}'");
 
       if (!$_a = $r->next()) return null;
     }

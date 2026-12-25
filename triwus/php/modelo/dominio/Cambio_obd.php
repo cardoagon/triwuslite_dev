@@ -16,15 +16,19 @@ abstract class Cambio_obd extends Obxeto_bd {
     $this->atr("htl")->valor = $htl;
 
     if ($id_cambio == null) return null;
+    
+    $kmd5 = md5($id_cambio);
 
-    $this->select(new FS_cbd(), "cambio.id_cambio = '{$id_cambio}'");
+    $this->select(new FS_cbd(), "md5(cambio.id_cambio) = '{$kmd5}'");
   }
 
   abstract public function usuario_obd();
   abstract public function operacion_click(FS_cbd $cbd);
 
-  public static function inicia($id_cambio, FS_cbd $cbd = null) {
-    $sql = "select email, tipo from v_cambio_pdte_email where id_cambio = '{$id_cambio}'";
+  public static function inicia($id_cambio, FS_cbd $cbd = null) {    
+    $kmd5 = md5($id_cambio);
+
+    $sql = "select email, tipo from v_cambio_pdte_email where md5(id_cambio) = '{$kmd5}'";
 
     if ($cbd == null) $cbd = new FS_cbd();
 
