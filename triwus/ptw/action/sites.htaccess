@@ -24,7 +24,6 @@ RewriteRule ^(.+[^/])$ %{REQUEST_URI}/ [R=301,L]
 
 [urls-custom]
 
-RewriteRule ^(.*).php?(.*)$ $1.php?m=$2 [L]
 
 RewriteRule ^producto\/([0-9]+)\/$ producto.php?p=$1 [L]
 RewriteRule ^producto\/(.*)\/([0-9]+)\/$ producto.php?p=$2 [L]
